@@ -18,7 +18,7 @@ dashboard no Power BI e um site em Streamlit para o gerente de frota.
 - [x] Regras de negócio (frete, margem, custo por km, consumo, rateio) com testes
 - [x] Modelagem dos dados
 - [x] Simulador: cadastros (rotas, caminhões, motoristas, clientes)
-- [ ] Simulador: operação (viagens, abastecimentos, manutenções)
+- [x] Simulador: operação (viagens, abastecimentos, manutenções), com erros e anomalias plantados
 - [x] Pipeline: extração dos preços de diesel da ANP
 - [ ] Pipeline: validação, transformação e carga
 - [ ] Banco de dados
@@ -30,6 +30,7 @@ dashboard no Power BI e um site em Streamlit para o gerente de frota.
 - [Definição do problema](docs/definicao-do-problema.md)
 - [Arquitetura e decisões técnicas](docs/arquitetura.md)
 - [Modelo de dados e regras de negócio](docs/modelo-de-dados.md)
+- [Simulador: arquivos gerados, erros e anomalias plantados](docs/simulador.md)
 
 ## Estrutura
 
@@ -54,16 +55,15 @@ python -m pip install -r requirements.txt
 python -m pytest
 ```
 
-Para gerar os dados simulados (salvos em `data/raw/`):
+Para gerar os dados:
 
-```powershell
-python -m frota.simulador
-```
-
-Para extrair os preços de diesel da ANP: baixe os arquivos mensais de diesel
-na [Série Histórica de Preços de Combustíveis](https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis)
-(o site não permite download automático), coloque-os em `data/raw/anp/` e rode:
+1. Baixe os arquivos mensais de diesel na [Série Histórica de Preços de Combustíveis](https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis)
+   da ANP (o site não permite download automático) e coloque-os em `data/raw/anp/`.
+2. Extraia os preços e rode o simulador:
 
 ```powershell
 python -m frota.pipeline.extrair_anp
+python -m frota.simulador
 ```
+
+Detalhes em [docs/simulador.md](docs/simulador.md).
