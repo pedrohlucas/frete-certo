@@ -21,7 +21,9 @@ NUM_MOTORISTAS = 12  # alguns a mais que caminhões, para cobrir folgas e féria
 NUM_CLIENTES = 15
 
 # Faixa da tarifa negociada com cada cliente (R$ por km rodado).
-TARIFA_MINIMA_POR_KM = 5.80
+# A mínima fica abaixo do custo da rota curta (São Paulo) de propósito:
+# clientes com desconto grande dão prejuízo nela, mas não nas rotas longas.
+TARIFA_MINIMA_POR_KM = 5.00
 TARIFA_MAXIMA_POR_KM = 7.50
 
 # ---------------------------------------------------------------------------
