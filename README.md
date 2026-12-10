@@ -15,8 +15,8 @@ dashboard no Power BI e um site em Streamlit para o gerente de frota.
 
 - [x] Definição do problema e arquitetura
 - [x] Ambiente de desenvolvimento
-- [x] Regras de negócio (frete, margem, custo por km, consumo) com testes
-- [ ] Modelagem dos dados
+- [x] Regras de negócio (frete, margem, custo por km, consumo, rateio) com testes
+- [x] Modelagem dos dados
 - [ ] Simulador da operação
 - [ ] Pipeline de dados
 - [ ] Banco de dados
@@ -27,6 +27,7 @@ dashboard no Power BI e um site em Streamlit para o gerente de frota.
 
 - [Definição do problema](docs/definicao-do-problema.md)
 - [Arquitetura e decisões técnicas](docs/arquitetura.md)
+- [Modelo de dados e regras de negócio](docs/modelo-de-dados.md)
 
 ## Estrutura
 
