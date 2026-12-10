@@ -35,6 +35,7 @@ erDiagram
         string razao_social
         string cnpj UK
         string cidade
+        float tarifa_por_km
     }
     ROTA {
         int id PK
@@ -111,7 +112,8 @@ Decididas em 2026-12-10.
    (manutenção do caminhão no mês ÷ km rodados pelo caminhão no mês) × km da viagem.
 4. **Motorista, valor fixo por viagem:** cada rota tem um valor pago ao
    motorista por viagem.
-5. **Frete** = tarifa por km × km rodados + pedágio.
+5. **Frete** = tarifa por km × km rodados + pedágio. Cada cliente tem a sua
+   tarifa por km negociada (decidido em 2026-12-10).
 6. **Status da viagem:** `agendada`, `em_andamento` ou `concluida`. Só viagens
    concluídas entram no cálculo de margem.
 

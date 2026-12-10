@@ -17,7 +17,8 @@ dashboard no Power BI e um site em Streamlit para o gerente de frota.
 - [x] Ambiente de desenvolvimento
 - [x] Regras de negócio (frete, margem, custo por km, consumo, rateio) com testes
 - [x] Modelagem dos dados
-- [ ] Simulador da operação
+- [x] Simulador: cadastros (rotas, caminhões, motoristas, clientes)
+- [ ] Simulador: operação (viagens, abastecimentos, manutenções)
 - [ ] Pipeline de dados
 - [ ] Banco de dados
 - [ ] Análises em SQL
@@ -50,4 +51,10 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m pytest
+```
+
+Para gerar os dados simulados (salvos em `data/raw/`):
+
+```powershell
+python -m frota.simulador
 ```
