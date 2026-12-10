@@ -7,7 +7,7 @@ posto (revenda), numa data de coleta.
 O site da ANP bloqueia downloads automáticos. Por isso os arquivos são
 baixados manualmente e colocados na pasta de entrada (landing zone)
 ``data/raw/anp/``. Este módulo lê essa pasta, filtra o que nos interessa e
-calcula o preço médio semanal por município.
+calcula o preço mediano semanal por município.
 
 Uso, a partir da raiz do projeto:
 
@@ -93,7 +93,7 @@ def limpar(tabela: pd.DataFrame) -> pd.DataFrame:
             ),
         }
     )
-    # Linhas sem data ou sem preço válidos não servem para calcular a média.
+    # Linhas sem data ou sem preço válidos não servem para calcular o preço.
     return limpa.dropna(subset=["data_coleta", "preco_litro"])
 
 
@@ -118,7 +118,13 @@ def filtrar(tabela: pd.DataFrame) -> pd.DataFrame:
 
 
 def agregar_por_semana(tabela: pd.DataFrame) -> pd.DataFrame:
-    """Calcula o preço médio do litro por município e semana (semana começa na segunda)."""
+    """Calcula o preço mediano do litro por município e semana (semana começa na segunda).
+
+    Usamos a mediana, e não a média, porque o levantamento da ANP tem postos
+    com preços muito fora da curva (ex.: R$ 8,19 numa semana em que a
+    mediana de Campinas foi R$ 6,39). A média seria puxada por esses
+    poucos postos; a mediana não. Decidido em 2026-12-10.
+    """
     com_semana = tabela.assign(
         semana_inicio=tabela["data_coleta"]
         - pd.to_timedelta(tabela["data_coleta"].dt.day_of_week, unit="D")
@@ -126,17 +132,17 @@ def agregar_por_semana(tabela: pd.DataFrame) -> pd.DataFrame:
     resultado = (
         com_semana.groupby(["semana_inicio", "municipio"], as_index=False)
         .agg(
-            preco_medio_litro=("preco_litro", "mean"),
+            preco_mediano_litro=("preco_litro", "median"),
             quantidade_postos=("preco_litro", "size"),
         )
         .sort_values(["semana_inicio", "municipio"], ignore_index=True)
     )
-    resultado["preco_medio_litro"] = resultado["preco_medio_litro"].round(3)
+    resultado["preco_mediano_litro"] = resultado["preco_mediano_litro"].round(3)
     return resultado
 
 
 def extrair_precos_diesel(pasta: Path = PASTA_ENTRADA) -> pd.DataFrame:
-    """Lê todos os CSVs da pasta de entrada e devolve o preço médio semanal do diesel."""
+    """Lê todos os CSVs da pasta de entrada e devolve o preço mediano semanal do diesel."""
     arquivos = sorted(pasta.glob("*.csv"))
     if not arquivos:
         raise FileNotFoundError(

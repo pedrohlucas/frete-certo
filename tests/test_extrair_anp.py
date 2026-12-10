@@ -53,15 +53,33 @@ def test_normalizar_texto_remove_acento_e_espacos():
     assert normalizar_texto("  São   Paulo ") == "SAO PAULO"
 
 
-def test_media_semanal_por_municipio(pasta_com_arquivo):
+def test_mediana_semanal_por_municipio(pasta_com_arquivo):
     precos = extrair_precos_diesel(pasta_com_arquivo)
 
     santos_semana_1 = precos[
         (precos["municipio"] == "SANTOS")
         & (precos["semana_inicio"] == pd.Timestamp("2026-01-05"))
     ].iloc[0]
-    assert santos_semana_1["preco_medio_litro"] == pytest.approx(6.20)
+    # Dois postos: 6,10 e 6,30. A mediana de dois valores é o ponto do meio.
+    assert santos_semana_1["preco_mediano_litro"] == pytest.approx(6.20)
     assert santos_semana_1["quantidade_postos"] == 2
+
+
+def test_mediana_ignora_posto_fora_da_curva(tmp_path):
+    # Caso real de Campinas em janeiro/2026: a maioria perto de R$ 6,
+    # mas dois postos a R$ 8,19. A média daria R$ 6,57; a mediana, R$ 6,39.
+    precos_coletados = [
+        "5,69", "5,89", "5,99", "6,09", "6,29", "6,39",
+        "6,39", "6,44", "6,49", "6,79", "8,19", "8,19",
+    ]
+    linhas = [CABECALHO] + [
+        linha("SP", "CAMPINAS", "DIESEL S10", "20/01/2026", preco)
+        for preco in precos_coletados
+    ]
+    (tmp_path / "campinas.csv").write_text("\n".join(linhas), encoding="utf-8")
+
+    precos = extrair_precos_diesel(tmp_path)
+    assert precos.iloc[0]["preco_mediano_litro"] == pytest.approx(6.39)
 
 
 def test_ignora_outros_produtos_municipios_e_estados(pasta_com_arquivo):
