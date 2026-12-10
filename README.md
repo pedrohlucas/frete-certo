@@ -19,7 +19,8 @@ dashboard no Power BI e um site em Streamlit para o gerente de frota.
 - [x] Modelagem dos dados
 - [x] Simulador: cadastros (rotas, caminhões, motoristas, clientes)
 - [ ] Simulador: operação (viagens, abastecimentos, manutenções)
-- [ ] Pipeline de dados
+- [x] Pipeline: extração dos preços de diesel da ANP
+- [ ] Pipeline: validação, transformação e carga
 - [ ] Banco de dados
 - [ ] Análises em SQL
 - [ ] Dashboard e site
@@ -57,4 +58,12 @@ Para gerar os dados simulados (salvos em `data/raw/`):
 
 ```powershell
 python -m frota.simulador
+```
+
+Para extrair os preços de diesel da ANP: baixe os arquivos mensais de diesel
+na [Série Histórica de Preços de Combustíveis](https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis)
+(o site não permite download automático), coloque-os em `data/raw/anp/` e rode:
+
+```powershell
+python -m frota.pipeline.extrair_anp
 ```
