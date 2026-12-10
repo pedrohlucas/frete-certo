@@ -82,6 +82,7 @@ erDiagram
         date semana_inicio
         string municipio
         float preco_medio_litro
+        int quantidade_postos
     }
 ```
 
@@ -96,7 +97,7 @@ erDiagram
 | `viagem` | Uma ida e volta de um caminhão para um cliente | Simulador ("sistema de viagens") |
 | `abastecimento` | Diesel abastecido ao voltar de cada viagem | Simulador ("cartão combustível") |
 | `manutencao` | Serviços feitos em cada caminhão | Simulador ("planilha da oficina") |
-| `preco_diesel_anp` | Preço médio semanal do diesel por município | ANP (dado real) |
+| `preco_diesel_anp` | Preço médio semanal do diesel S10 por município, e quantos postos entraram na média | ANP (dado real) |
 
 ## Regras de negócio
 
