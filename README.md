@@ -20,7 +20,8 @@ dashboard no Power BI e um site em Streamlit para o gerente de frota.
 - [x] Simulador: cadastros (rotas, caminhões, motoristas, clientes)
 - [x] Simulador: operação (viagens, abastecimentos, manutenções), com erros e anomalias plantados
 - [x] Pipeline: extração dos preços de diesel da ANP
-- [ ] Pipeline: validação, transformação e carga
+- [x] Pipeline: validação e transformação, avaliado contra o gabarito
+- [ ] Pipeline: carga no banco
 - [ ] Banco de dados
 - [ ] Análises em SQL
 - [ ] Dashboard e site
@@ -31,6 +32,7 @@ dashboard no Power BI e um site em Streamlit para o gerente de frota.
 - [Arquitetura e decisões técnicas](docs/arquitetura.md)
 - [Modelo de dados e regras de negócio](docs/modelo-de-dados.md)
 - [Simulador: arquivos gerados, erros e anomalias plantados](docs/simulador.md)
+- [Pipeline: validação, tratamento dos erros e avaliação](docs/pipeline.md)
 
 ## Estrutura
 
@@ -66,4 +68,11 @@ python -m frota.pipeline.extrair_anp
 python -m frota.simulador
 ```
 
-Detalhes em [docs/simulador.md](docs/simulador.md).
+3. Trate os dados e compare com o gabarito:
+
+```powershell
+python -m frota.pipeline.processar
+python -m frota.pipeline.avaliar
+```
+
+Detalhes em [docs/simulador.md](docs/simulador.md) e [docs/pipeline.md](docs/pipeline.md).
