@@ -22,7 +22,7 @@ dashboard no Power BI e um site em Streamlit para o gerente de frota.
 - [x] Pipeline: extração dos preços de diesel da ANP
 - [x] Pipeline: validação e transformação, avaliado contra o gabarito
 - [x] Banco de dados PostgreSQL (camadas raw e staging) e carga
-- [ ] Análises em SQL
+- [x] Análises em SQL (camada analytics)
 - [ ] Dashboard e site
 
 ## Documentação
@@ -33,6 +33,7 @@ dashboard no Power BI e um site em Streamlit para o gerente de frota.
 - [Simulador: arquivos gerados, erros e anomalias plantados](docs/simulador.md)
 - [Pipeline: validação, tratamento dos erros e avaliação](docs/pipeline.md)
 - [Banco de dados: instalação, carga e camadas](docs/banco.md)
+- [Análises: visões da camada analytics e o que os dados mostram](docs/analises.md)
 
 ## Estrutura
 

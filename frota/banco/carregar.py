@@ -19,6 +19,7 @@ from frota.banco.conexao import ConfiguracaoAusente, criar_engine, garantir_banc
 from frota.pipeline.processar import CADASTROS, PASTA_BRUTA, PASTA_STAGING, ler_arquivos_brutos
 
 ARQUIVO_ESTRUTURA = Path("sql") / "01_estrutura.sql"
+ARQUIVO_ANALYTICS = Path("sql") / "02_analytics.sql"
 
 # Tabelas tipadas da staging, NA ORDEM DE CARGA: quem é referenciado por
 # chave estrangeira vem antes de quem referencia (caminhões antes de viagens,
@@ -64,6 +65,11 @@ def comandos_do_script(script: str) -> list[str]:
     return [comando.strip() for comando in sem_comentarios.split(";") if comando.strip()]
 
 
+def _executar_script(conexao: Connection, arquivo: Path) -> None:
+    for comando in comandos_do_script(arquivo.read_text(encoding="utf-8")):
+        conexao.exec_driver_sql(comando)
+
+
 def _como_texto(conexao: Connection, tabela: pd.DataFrame, schema: str, nome: str) -> int:
     """Grava uma tabela com todas as colunas como texto (recriando a tabela)."""
     tabela.to_sql(
@@ -74,15 +80,14 @@ def _como_texto(conexao: Connection, tabela: pd.DataFrame, schema: str, nome: st
 
 
 def carregar(conexao: Connection) -> dict[str, int]:
-    """Cria a estrutura e carrega as camadas raw e staging.
+    """Cria a estrutura, carrega as camadas raw e staging e cria as visões da analytics.
 
     Returns:
         Quantidade de linhas carregadas por tabela ("schema.tabela").
     """
     contagem = {}
 
-    for comando in comandos_do_script(ARQUIVO_ESTRUTURA.read_text(encoding="utf-8")):
-        conexao.exec_driver_sql(comando)
+    _executar_script(conexao, ARQUIVO_ESTRUTURA)
 
     # raw: exatamente como chegou dos sistemas de origem.
     brutos = ler_arquivos_brutos()
@@ -101,6 +106,10 @@ def carregar(conexao: Connection) -> dict[str, int]:
         tabela = pd.read_csv(PASTA_STAGING / f"{nome}.csv", dtype=str, keep_default_na=False)
         contagem[f"staging.{nome}"] = _como_texto(conexao, tabela, "staging", nome)
 
+    # analytics: as visões dependem das tabelas da staging, que acabaram de
+    # ser recriadas (o DROP ... CASCADE do 01_estrutura.sql apaga as visões).
+    _executar_script(conexao, ARQUIVO_ANALYTICS)
+
     return contagem
 
 
@@ -111,6 +120,7 @@ def conferir(conexao: Connection) -> dict[str, int]:
             SELECT count(*) FROM staging.viagens v
             LEFT JOIN staging.abastecimentos a ON a.viagem_id = v.id
             WHERE a.id IS NULL""",
+        "viagens com prejuízo": "SELECT count(*) FROM analytics.margem_por_viagem WHERE margem < 0",
         "linhas brutas descartadas (duplicadas ou em quarentena)": """
             SELECT (SELECT count(*) FROM raw.abastecimentos) + (SELECT count(*) FROM raw.manutencoes)
                  - (SELECT count(*) FROM staging.abastecimentos) - (SELECT count(*) FROM staging.manutencoes)""",
