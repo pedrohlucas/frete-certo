@@ -21,8 +21,7 @@ dashboard no Power BI e um site em Streamlit para o gerente de frota.
 - [x] Simulador: operação (viagens, abastecimentos, manutenções), com erros e anomalias plantados
 - [x] Pipeline: extração dos preços de diesel da ANP
 - [x] Pipeline: validação e transformação, avaliado contra o gabarito
-- [ ] Pipeline: carga no banco
-- [ ] Banco de dados
+- [x] Banco de dados PostgreSQL (camadas raw e staging) e carga
 - [ ] Análises em SQL
 - [ ] Dashboard e site
 
@@ -33,6 +32,7 @@ dashboard no Power BI e um site em Streamlit para o gerente de frota.
 - [Modelo de dados e regras de negócio](docs/modelo-de-dados.md)
 - [Simulador: arquivos gerados, erros e anomalias plantados](docs/simulador.md)
 - [Pipeline: validação, tratamento dos erros e avaliação](docs/pipeline.md)
+- [Banco de dados: instalação, carga e camadas](docs/banco.md)
 
 ## Estrutura
 
@@ -41,8 +41,10 @@ frota/
 ├── simulador/   gera os dados da operação (viagens, abastecimentos, manutenções)
 ├── pipeline/    extrai, valida, transforma e carrega os dados
 ├── negocio/     regras de negócio (frete, margem, indicadores)
+├── banco/       conexão e carga no PostgreSQL
 └── app/         site em Streamlit
 tests/           testes automáticos (pytest)
+sql/             estrutura do banco e análises em SQL
 docs/            documentação do projeto
 ```
 
@@ -75,4 +77,10 @@ python -m frota.pipeline.processar
 python -m frota.pipeline.avaliar
 ```
 
-Detalhes em [docs/simulador.md](docs/simulador.md) e [docs/pipeline.md](docs/pipeline.md).
+4. Carregue no PostgreSQL (precisa do `.env`, veja [docs/banco.md](docs/banco.md)):
+
+```powershell
+python -m frota.banco.carregar
+```
+
+Detalhes em [docs/simulador.md](docs/simulador.md), [docs/pipeline.md](docs/pipeline.md) e [docs/banco.md](docs/banco.md).

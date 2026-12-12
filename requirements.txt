@@ -1,11 +1,17 @@
+asn1crypto==1.5.1
 colorama==0.4.6
 Faker==40.69.0
 iniconfig==2.3.1
 numpy==2.5.5
 packaging==26.4
 pandas==3.1.2
+pg8000==1.31.8
 pluggy==1.7.0
 Pygments==2.21.0
 pytest==9.2.0
 python-dateutil==4.0.0
+python-dotenv==1.2.4
+scramp==1.5.0
+SQLAlchemy==2.1.10
+typing_extensions==4.16.0
 tzdata==2026.6
